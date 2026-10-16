@@ -22,6 +22,7 @@ import com.catchyapps.whatsdelete.roomdb.appentities.EntityStatuses
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppUtils
 import com.catchyapps.whatsdelete.appclasseshelpers.RVTouchListener
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenSingleDetailsFolderBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -47,6 +48,7 @@ class WASingleFolderDetailActivity : com.catchyapps.whatsdelete.appactivities.Ba
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         activityFolderDetailBinding = ScreenSingleDetailsFolderBinding.inflate(layoutInflater)
         setContentView(activityFolderDetailBinding.root)
 

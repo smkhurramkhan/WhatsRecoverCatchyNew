@@ -17,6 +17,7 @@ import com.catchyapps.whatsdelete.appclasseshelpers.ItemsDecorateClass
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppUtils.Companion.showToast
 import com.catchyapps.whatsdelete.appclasseshelpers.PopUpDialogHowToUseRecoverFeature
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareModel
 import com.catchyapps.whatsdelete.databinding.ScreenSettingsBinding
 import com.catchyapps.whatsdelete.roomdb.AppHelperDb
@@ -37,6 +38,8 @@ class SettingsScreen : BaseActivity(),
     private var hDragDropList: MutableList<MyAppShareModel>? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
+
         activitySettingBinding = ScreenSettingsBinding.inflate(layoutInflater)
         setContentView(activitySettingBinding.root)
 

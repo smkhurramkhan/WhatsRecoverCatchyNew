@@ -17,6 +17,7 @@ import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils.shareToWhatsApp
 import com.catchyapps.whatsdelete.basicapputils.AppStylishFontUtils
 import com.catchyapps.whatsdelete.appactivities.activitystylishtext.textadapter.TextAdapter
 import com.catchyapps.whatsdelete.appactivities.activitystylishtext.textdata.TextFont
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenStylishTextBinding
 
 class StylishTextActivity : AppCompatActivity() {
@@ -26,6 +27,7 @@ class StylishTextActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         stylishTextBinding = ScreenStylishTextBinding.inflate(layoutInflater)
         setContentView(stylishTextBinding.root)
 

@@ -5,19 +5,22 @@ import android.os.Bundle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activityasciifaces.asciifacesadapter.AdapterAsciiFaces
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppDataUtils.getAsciiList
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils
 import com.catchyapps.whatsdelete.databinding.ScreenAsciiBinding
 
-class ActivityAsciiFaces : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityAsciiFaces : BaseActivity() {
     lateinit var binding: ScreenAsciiBinding
     private var asciiFilesList = getAsciiList()
     private lateinit var asciiFileAdapter: AdapterAsciiFaces
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         binding = ScreenAsciiBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

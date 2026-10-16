@@ -5,12 +5,14 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.appactivities.activityrecover.recoverfragments.savestatuspager.FragmentStatusesPager
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenStatusHomeBinding
 
-class ActivityStatusMain : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityStatusMain : BaseActivity() {
     private var position = 0
 
     private val viewModel: VMStatusShared by viewModels()
@@ -23,6 +25,7 @@ class ActivityStatusMain : com.catchyapps.whatsdelete.appactivities.BaseActivity
     private lateinit var statusBinding: ScreenStatusHomeBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         statusBinding = ScreenStatusHomeBinding.inflate(layoutInflater)
         setContentView(statusBinding.root)
 

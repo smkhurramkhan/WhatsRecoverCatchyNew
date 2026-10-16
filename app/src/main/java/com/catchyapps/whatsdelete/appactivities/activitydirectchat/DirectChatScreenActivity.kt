@@ -13,6 +13,7 @@ import com.catchyapps.whatsdelete.appactivities.activitydirectchat.countrytfragm
 import com.catchyapps.whatsdelete.appactivities.activitydirectchat.namesetlistener.SetMyName
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenDirectScreenChatBinding
 import java.util.Locale
 import java.util.Objects
@@ -30,6 +31,7 @@ class DirectChatScreenActivity : BaseActivity(),
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         directChatBinding = ScreenDirectScreenChatBinding.inflate(layoutInflater)
         setContentView(directChatBinding.root)
         initToolbar()

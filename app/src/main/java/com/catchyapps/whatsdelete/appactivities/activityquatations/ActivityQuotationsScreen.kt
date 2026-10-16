@@ -8,21 +8,24 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.appactivities.activityquatations.quatationsadapter.AdapterQuotations
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppDataUtils
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils.shareText
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils.shareToWhatsApp
 import com.catchyapps.whatsdelete.databinding.ScreenQuatationsBinding
 
-class ActivityQuotationsScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityQuotationsScreen : BaseActivity() {
     private lateinit var quotationsBinding: ScreenQuatationsBinding
     private var quotesList = MyAppDataUtils.setQuotes()
     private var adapterQuotations: AdapterQuotations? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         quotationsBinding = ScreenQuatationsBinding.inflate(layoutInflater)
         setContentView(quotationsBinding.root)
 

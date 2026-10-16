@@ -20,10 +20,11 @@ import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.davemorrissey.labs.subscaleview.ImageSource
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenPreviewMediaBinding
 import java.io.File
 
-class MediaPreviewScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class MediaPreviewScreen : BaseActivity() {
     private var isVideo = false
     private var filePath: String? = null
     private var isToolbarShowing = true
@@ -39,6 +40,7 @@ class MediaPreviewScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         hActivityMediaPreviewBinding = ScreenPreviewMediaBinding.inflate(layoutInflater)
         setContentView(hActivityMediaPreviewBinding.root)
 

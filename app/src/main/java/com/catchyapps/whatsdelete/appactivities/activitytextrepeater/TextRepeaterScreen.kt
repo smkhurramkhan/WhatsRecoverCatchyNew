@@ -7,17 +7,20 @@ import android.os.Bundle
 import android.widget.Toast
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenTextRepeaterBinding
 
-class TextRepeaterScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class TextRepeaterScreen : BaseActivity() {
     private lateinit var textRepeaterBinding: ScreenTextRepeaterBinding
     private var textRepeatCount = 0
     private var newLine  = false
     private var addSpace  = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         textRepeaterBinding = ScreenTextRepeaterBinding.inflate(layoutInflater)
         setContentView(textRepeaterBinding.root)
 

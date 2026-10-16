@@ -25,6 +25,7 @@ import com.catchyapps.whatsdelete.roomdb.AppHelperDb
 import com.catchyapps.whatsdelete.roomdb.appentities.EntityScreenShots
 import com.catchyapps.whatsdelete.appactivities.activitychat.chatviewmodel.ChatViewModel
 import com.catchyapps.whatsdelete.appactivities.activitypreview.MediaPreviewScreen
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenScreenChatBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -46,6 +47,7 @@ class ActivityChat : BaseActivity(), ActionMode.Callback {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         chatBinding = ScreenScreenChatBinding.inflate(layoutInflater)
         setContentView(chatBinding.root)
         initToolbar()

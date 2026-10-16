@@ -12,9 +12,10 @@ import com.catchyapps.whatsdelete.appactivities.myapplanguage.languageadapter.Ad
 import com.catchyapps.whatsdelete.appactivities.activityhome.MainActivity
 import com.catchyapps.whatsdelete.appactivities.activityonboarding.OnboardingScreens
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenChangeLanugageBinding
 
-class ChangeLanguageActivity : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ChangeLanguageActivity : BaseActivity() {
     private lateinit var changeLanguageBinding: ScreenChangeLanugageBinding
     private var languageList = AppLanguageUtils.getLanguages()
 
@@ -25,6 +26,7 @@ class ChangeLanguageActivity : com.catchyapps.whatsdelete.appactivities.BaseActi
     private var fromHome = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         changeLanguageBinding = ScreenChangeLanugageBinding.inflate(layoutInflater)
         setContentView(changeLanguageBinding.root)
 

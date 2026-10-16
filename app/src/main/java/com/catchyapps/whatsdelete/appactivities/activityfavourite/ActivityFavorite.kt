@@ -11,6 +11,7 @@ import com.catchyapps.whatsdelete.appclasseshelpers.TabsCollectionsVP
 import com.catchyapps.whatsdelete.appactivities.activityfavourite.favfragments.FavAudiosMediaFragment
 import com.catchyapps.whatsdelete.appactivities.activityfavourite.favfragments.FavVideosMediaFragment
 import com.catchyapps.whatsdelete.appactivities.activityfavourite.favfragments.FavVoiceMediaFragment
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenFavoriteBinding
 
 class ActivityFavorite : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
@@ -19,6 +20,7 @@ class ActivityFavorite : com.catchyapps.whatsdelete.appactivities.BaseActivity()
     private lateinit var binding: ScreenFavoriteBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         binding = ScreenFavoriteBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

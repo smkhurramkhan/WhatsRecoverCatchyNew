@@ -18,6 +18,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentTransaction
 import androidx.fragment.app.activityViewModels
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activityrecover.ViewStateShared.OnLaunchIntent
 import com.catchyapps.whatsdelete.appactivities.activityrecover.ViewStateShared.OnUpdatePager
 import com.catchyapps.whatsdelete.appactivities.activityrecover.recoverfragments.recovermainpager.recoverchat.FragmentChatRecover
@@ -28,13 +29,14 @@ import com.catchyapps.whatsdelete.appactivities.activitysetting.SettingsScreen
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.appclasseshelpers.PopUpDialogHowToUseRecoverFeature
 import com.catchyapps.whatsdelete.appnotifications.AppDeletedMessagesNotificationService
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppPermissionUtils
 import com.catchyapps.whatsdelete.databinding.ScreenMainRecoveryBinding
 import timber.log.Timber
 import kotlin.getValue
 import kotlin.text.contains
 
-class MainRecoverActivity : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class MainRecoverActivity : BaseActivity() {
 
     private var appSharedPrefs: MyAppSharedPrefs? = null
     private var hFragmentManager: FragmentManager? = null
@@ -100,7 +102,7 @@ class MainRecoverActivity : com.catchyapps.whatsdelete.appactivities.BaseActivit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        makeEdgeToEdge()
         hActivityMainBinding = ScreenMainRecoveryBinding.inflate(layoutInflater)
         setContentView(hActivityMainBinding.root)
 

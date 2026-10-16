@@ -1,5 +1,4 @@
 include ':app',
         ':nativetemplates',
-        ':library',
         ':cropper',
         ':pageindicatorview'

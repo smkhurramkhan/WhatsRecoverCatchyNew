@@ -9,9 +9,10 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.catchyapps.whatsdelete.R
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenWebWhatsBinding
 
-class WhatsWebScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class WhatsWebScreen : BaseActivity() {
     private lateinit var binding: ScreenWebWhatsBinding
     var url = "https://web.whatsapp.com"
 
@@ -22,6 +23,7 @@ class WhatsWebScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         binding = ScreenWebWhatsBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

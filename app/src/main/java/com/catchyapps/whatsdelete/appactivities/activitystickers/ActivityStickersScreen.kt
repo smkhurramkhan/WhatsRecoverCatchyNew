@@ -14,6 +14,7 @@ import androidx.multidex.BuildConfig
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.basicapputils.MyAppDataUtils.loadStickersByCategory
 import com.catchyapps.whatsdelete.databinding.ScreenStickersBinding
@@ -25,10 +26,11 @@ import com.catchyapps.whatsdelete.appactivities.activitystickers.fragments.Emoji
 import com.catchyapps.whatsdelete.appactivities.activitystickers.fragments.LoveStickerFragment
 import com.catchyapps.whatsdelete.appactivities.activitystickers.stickeradapter.AdapterSticker
 import com.catchyapps.whatsdelete.appactivities.activitystickers.stickerdata.ListModelStickers
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import timber.log.Timber
 
 
-class ActivityStickersScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityStickersScreen : BaseActivity() {
     private lateinit var stickersBinding: ScreenStickersBinding
     private lateinit var stickerPackName: String
     private var stickersList = listOf<ListModelStickers>()
@@ -60,6 +62,7 @@ class ActivityStickersScreen : com.catchyapps.whatsdelete.appactivities.BaseActi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         stickersBinding = ScreenStickersBinding.inflate(layoutInflater)
         setContentView(stickersBinding.root)
 

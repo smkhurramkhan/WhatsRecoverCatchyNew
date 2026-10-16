@@ -31,11 +31,13 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activityrecover.recoverfragments.savestatuspager.appstatus.StatusSaveAdapter
 import com.catchyapps.whatsdelete.appactivities.activitystatussaver.adapterstatusaver.AdaptersaverPlayList
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppUtils
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.getPath
 import com.catchyapps.whatsdelete.databinding.ScreenStatusPreviewBinding
 import com.catchyapps.whatsdelete.roomdb.AppHelperDb
@@ -56,7 +58,7 @@ import java.io.File
 import java.io.FileInputStream
 import java.io.IOException
 
-class ActivityPreviewStatusScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityPreviewStatusScreen : BaseActivity() {
     private var isVideo = false
     private var hStatusesEntity: EntityStatuses? = null
 
@@ -96,6 +98,8 @@ class ActivityPreviewStatusScreen : com.catchyapps.whatsdelete.appactivities.Bas
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
+
         hActivityStatusPreviewBinding = ScreenStatusPreviewBinding.inflate(layoutInflater)
         setContentView(hActivityStatusPreviewBinding.root)
 

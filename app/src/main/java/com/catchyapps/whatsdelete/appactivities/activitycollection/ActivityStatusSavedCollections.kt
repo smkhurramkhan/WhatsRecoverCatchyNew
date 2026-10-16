@@ -11,6 +11,7 @@ import com.catchyapps.whatsdelete.R
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.appactivities.activityrecover.recoverfragments.recovermainpager.RecoverTabsPagerAdapter
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenCollectionsSavedBinding
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -25,7 +26,7 @@ class ActivityStatusSavedCollections : com.catchyapps.whatsdelete.appactivities.
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
+        makeEdgeToEdge()
         activitySavedBinding = ScreenCollectionsSavedBinding.inflate(layoutInflater)
         setContentView(activitySavedBinding.root)
 

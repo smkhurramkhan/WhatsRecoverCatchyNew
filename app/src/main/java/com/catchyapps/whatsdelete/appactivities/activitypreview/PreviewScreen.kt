@@ -20,8 +20,10 @@ import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appactivities.activitystatussaver.PreviewFullScreen
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.davemorrissey.labs.subscaleview.ImageSource
 import com.davemorrissey.labs.subscaleview.SubsamplingScaleImageView
 import com.facebook.shimmer.ShimmerFrameLayout
@@ -32,7 +34,7 @@ import com.google.android.exoplayer2.upstream.DefaultDataSource
 import timber.log.Timber
 import java.io.File
 
-class PreviewScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class PreviewScreen : BaseActivity() {
     private var isVideo = false
     private lateinit var ivPreview: SubsamplingScaleImageView
     private var filePath: String? = null
@@ -48,8 +50,9 @@ class PreviewScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.screen_preview)
+        makeEdgeToEdge()
 
+        setContentView(R.layout.screen_preview)
         window.statusBarColor = ContextCompat.getColor(this, android.R.color.black)
 
         val toolbar = findViewById<Toolbar>(R.id.toolbar)

@@ -8,16 +8,18 @@ import android.view.MenuItem
 import androidx.appcompat.widget.Toolbar
 import com.catchyapps.whatsdelete.BaseApplication
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.databinding.TabsItemBinding
 import com.catchyapps.whatsdelete.appactivities.activitywhatscleaner.CleanerConstans
 import com.catchyapps.whatsdelete.appactivities.activitywhatscleaner.cleaneradapters.CleanerAdapterTabs
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 
 
-class ActivityTabLayout : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class ActivityTabLayout : BaseActivity() {
     private lateinit var hItemTabsBinding: TabsItemBinding
     private lateinit var title: String
 
@@ -28,6 +30,7 @@ class ActivityTabLayout : com.catchyapps.whatsdelete.appactivities.BaseActivity(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         hItemTabsBinding = TabsItemBinding.inflate(layoutInflater)
         setContentView(hItemTabsBinding.root)
 

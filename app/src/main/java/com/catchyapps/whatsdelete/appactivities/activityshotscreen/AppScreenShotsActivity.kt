@@ -6,10 +6,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.catchyapps.whatsdelete.R
+import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.roomdb.AppHelperDb
 import kotlinx.coroutines.launch
 
-class AppScreenShotsActivity : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class AppScreenShotsActivity : BaseActivity() {
     private var rvScreenShots: RecyclerView? = null
     private var screenShotsEntityList: MutableList<Any>? = null
     private var toolbar: Toolbar? = null
@@ -21,6 +23,8 @@ class AppScreenShotsActivity : com.catchyapps.whatsdelete.appactivities.BaseActi
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
+
         setContentView(R.layout.screen_shots_screen)
         init()
         setSupportActionBar(toolbar)

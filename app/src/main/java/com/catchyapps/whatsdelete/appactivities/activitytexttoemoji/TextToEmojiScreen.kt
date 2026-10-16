@@ -10,6 +10,7 @@ import com.catchyapps.whatsdelete.R
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
 import com.catchyapps.whatsdelete.appactivities.activitypremium.ActivityPremium
 import com.catchyapps.whatsdelete.basicapputils.AppTextToEmojiHelper.textToEmojiConverter
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppShareUtils
 import com.catchyapps.whatsdelete.databinding.ScreenTextToEmojiBinding
 
@@ -18,6 +19,7 @@ class TextToEmojiScreen : BaseActivity() {
     private lateinit var textToEmojiBinding: ScreenTextToEmojiBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         textToEmojiBinding = ScreenTextToEmojiBinding.inflate(layoutInflater)
         setContentView(textToEmojiBinding.root)
 

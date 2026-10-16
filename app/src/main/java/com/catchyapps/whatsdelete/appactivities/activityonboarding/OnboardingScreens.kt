@@ -28,6 +28,7 @@ import com.catchyapps.whatsdelete.appactivities.activitywhatscleaner.CleanerCons
 import com.catchyapps.whatsdelete.appactivities.activitywhatscleaner.CleanerConstans.Companion.uri
 import com.catchyapps.whatsdelete.appadsmanager.ShowInterstitial
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.basicapputils.MyAppPermissionUtils
 import com.catchyapps.whatsdelete.basicapputils.MyAppSchemas
 import com.catchyapps.whatsdelete.databinding.LayoutHintStartBinding
@@ -64,6 +65,7 @@ class OnboardingScreens : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         binding = ScreensOnboardingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 

@@ -4,15 +4,17 @@ import android.os.Bundle
 import android.view.MenuItem
 import com.bumptech.glide.Glide
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.PreviewFullScreenBinding
 
-class PreviewFullScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class PreviewFullScreen : BaseActivity() {
     private var hCheck: String? = null
     private var hImagePath: String? = null
     private lateinit var activityFullScreenImagePreview: PreviewFullScreenBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         activityFullScreenImagePreview = PreviewFullScreenBinding.inflate(layoutInflater)
         setContentView(activityFullScreenImagePreview.root)
         init()

@@ -14,9 +14,10 @@ import androidx.core.content.ContextCompat
 import com.catchyapps.whatsdelete.R
 import com.catchyapps.whatsdelete.appclasseshelpers.MyAppSharedPrefs
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenImagePreviewBinding
 
-class VideoMediaPlayerActivity : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class VideoMediaPlayerActivity : BaseActivity() {
     private var sharedPreferences: MyAppSharedPrefs? = null
     private var isVideo = false
     private var mediaController: MediaController? = null
@@ -36,6 +37,8 @@ class VideoMediaPlayerActivity : com.catchyapps.whatsdelete.appactivities.BaseAc
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
+
         imagePreviewActivityBinding = ScreenImagePreviewBinding.inflate(layoutInflater)
         setContentView(imagePreviewActivityBinding.root)
 

@@ -8,9 +8,10 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.catchyapps.whatsdelete.R
 import com.catchyapps.whatsdelete.appactivities.BaseActivity
+import com.catchyapps.whatsdelete.basicapputils.EdgeToEdge.makeEdgeToEdge
 import com.catchyapps.whatsdelete.databinding.ScreenWebWhatsBinding
 
-class PrivacyPolicyScreen : com.catchyapps.whatsdelete.appactivities.BaseActivity() {
+class PrivacyPolicyScreen : BaseActivity() {
     private lateinit var privacyBinding: ScreenWebWhatsBinding
 
 
@@ -21,6 +22,7 @@ class PrivacyPolicyScreen : com.catchyapps.whatsdelete.appactivities.BaseActivit
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        makeEdgeToEdge()
         privacyBinding = ScreenWebWhatsBinding.inflate(layoutInflater)
         setContentView(privacyBinding.root)
         setupToolbar()
