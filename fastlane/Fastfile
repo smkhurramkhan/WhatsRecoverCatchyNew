@@ -1,0 +1,106 @@
+default_platform(:android)
+
+LISTING_SRC = File.expand_path("listing_src", __dir__)
+METADATA    = File.expand_path("metadata/android", __dir__)
+TABLET_DIRS = %w[sevenInchScreenshots tenInchScreenshots]
+
+platform :android do
+  desc "Check every locale JSON: same keys as en-US, Play limits (30/80/4000), no trademarks"
+  desc "Usage: fastlane android validate_listing [locales:de-DE,fr-FR]"
+  lane :validate_listing do |options|
+    locales = options[:locales].to_s.split(",").map(&:strip)
+    sh("python3", "-I", File.join(LISTING_SRC, "validate.py"), *locales)
+  end
+
+  desc "Write title/short/full description txt files, render the feature graphic + 6 screenshots per locale, and copy them to the tablet folders"
+  desc "Usage: fastlane android build_listing [locales:de-DE,fr-FR] [text_only:true]"
+  lane :build_listing do |options|
+    validate_listing(locales: options[:locales])
+    args = options[:locales].to_s.split(",").map(&:strip)
+    args << "--text-only" if options[:text_only]
+    sh("node", File.join(LISTING_SRC, "build.mjs"), *args)
+    tablet_screenshots unless options[:text_only]
+  end
+
+  desc "Copy each locale's phone screenshots into the 7-inch and 10-inch tablet folders"
+  desc "1080x1920 (9:16) meets Play's tablet rules. To use dedicated tablet art, put it in those folders and skip this lane"
+  lane :tablet_screenshots do
+    require "fileutils"
+    count = 0
+    Dir.glob(File.join(METADATA, "*", "images", "phoneScreenshots")).sort.each do |phone|
+      shots = Dir.glob(File.join(phone, "*.png")).sort
+      next if shots.empty?
+      TABLET_DIRS.each do |name|
+        dest = File.join(File.dirname(phone), name)
+        FileUtils.rm_rf(dest)
+        FileUtils.mkdir_p(dest)
+        FileUtils.cp(shots, dest)
+      end
+      count += 1
+    end
+    UI.success("Tablet screenshots (7-inch + 10-inch) ready for #{count} locales")
+  end
+
+  desc "Dry run: send everything to Google Play for validation without publishing"
+  lane :check_listing do
+    upload_listing(validate_only: true)
+  end
+
+  desc "Upload store listing text + feature graphic + phone, 7-inch and 10-inch tablet screenshots"
+  desc "Uploads in batches (each batch is saved to Play on its own) and retries network errors"
+  desc "Usage: fastlane android upload_listing [locales:de-DE,fr-FR] [batch_size:10] [text_only:true] [validate_only:true]"
+  lane :upload_listing do |options|
+    require "fileutils"
+    require "tmpdir"
+    text_only = options[:text_only] ? true : false
+    tablet_screenshots unless text_only   # keeps tablet folders in sync with the phone screenshots
+
+    # Retry each Google API call on errors like "Connection reset by peer"
+    ENV["SUPPLY_UPLOAD_MAX_RETRIES"] ||= "5"
+
+    all = Dir.children(METADATA).select { |d| File.directory?(File.join(METADATA, d)) && !d.start_with?(".") }.sort
+    wanted = options[:locales].to_s.split(",").map(&:strip).reject(&:empty?)
+    unless wanted.empty?
+      missing = wanted - all
+      UI.user_error!("No metadata folder for: #{missing.join(', ')}") unless missing.empty?
+      all = wanted
+    end
+
+    batch_size = (options[:batch_size] || 10).to_i
+    batches = all.each_slice(batch_size).to_a
+    batches.each_with_index do |batch, i|
+      UI.header("Batch #{i + 1}/#{batches.count}: #{batch.join(', ')}")
+      Dir.mktmpdir("listing-batch") do |tmp|
+        batch.each { |code| File.symlink(File.join(METADATA, code), File.join(tmp, code)) }
+        begin
+          upload_to_play_store(
+            metadata_path: tmp,
+            skip_upload_apk: true,
+            skip_upload_aab: true,
+            skip_upload_changelogs: true,
+            skip_upload_metadata: false,
+            skip_upload_images: text_only,
+            skip_upload_screenshots: text_only,
+            sync_image_upload: true,          # skips images Play already has, so reruns are fast
+            timeout: 600,
+            validate_only: options[:validate_only] ? true : false
+          )
+        rescue => e
+          done = batches[0...i].flatten
+          rest = batches[i..].flatten
+          UI.error("Batch #{i + 1} failed: #{e.message}")
+          UI.important("Already saved to Play: #{done.empty? ? 'none' : done.join(',')}")
+          UI.important("Resume with: bundle exec fastlane upload_listing locales:#{rest.join(',')}")
+          raise e
+        end
+      end
+    end
+    UI.success("Uploaded #{all.count} locales")
+  end
+
+  desc "Build everything, then upload"
+  lane :release_listing do |options|
+    build_listing(locales: options[:locales])
+    upload_listing
+  end
+end

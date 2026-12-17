@@ -38,3 +38,7 @@ gradle/
 
 #NDK
 obj/
+# fastlane
+fastlane/play-store-key.json
+fastlane/report.xml
+*.json.key

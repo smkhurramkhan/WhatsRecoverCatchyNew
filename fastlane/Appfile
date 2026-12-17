@@ -1,0 +1,4 @@
+# Google Play service-account key (JSON). Keep it out of git (see .gitignore).
+# Override with: PLAY_JSON_KEY=/path/to/key.json fastlane android upload_listing
+json_key_file(ENV["PLAY_JSON_KEY"] || "fastlane/play-store-key.json")
+package_name("com.catchyapps.whatsdelete")
